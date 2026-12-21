@@ -1,0 +1,395 @@
+[
+  {
+    "id": "tab_veh",
+    "type": "tab",
+    "label": "Vehicle Tracker",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "broker1",
+    "type": "mqtt-broker",
+    "name": "Sim Broker",
+    "broker": "localhost",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "ui_tab1",
+    "type": "ui_tab",
+    "name": "Vehicle Tracker",
+    "icon": "dashboard",
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_grp1",
+    "type": "ui_group",
+    "name": "Live Vehicle",
+    "tab": "ui_tab1",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "mq_data",
+    "type": "mqtt in",
+    "z": "tab_veh",
+    "name": "GPS data",
+    "topic": "veh/node1/data",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "broker1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 120,
+    "wires": [
+      [
+        "fn_map",
+        "fn_speed",
+        "fn_geo"
+      ]
+    ]
+  },
+  {
+    "id": "fn_map",
+    "type": "function",
+    "z": "tab_veh",
+    "name": "Build map marker",
+    "func": "msg.payload = {\n    name: \"Vehicle\",\n    lat: msg.payload.lat,\n    lon: msg.payload.lon,\n    icon: \"car\",\n    iconColor: \"blue\",\n    layer: \"Vehicles\",\n    speed: msg.payload.speed\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 60,
+    "wires": [
+      [
+        "wm1"
+      ]
+    ]
+  },
+  {
+    "id": "wm1",
+    "type": "worldmap",
+    "z": "tab_veh",
+    "name": "",
+    "lat": "12.9716",
+    "lon": "77.5946",
+    "zoom": "15",
+    "layer": "OSMG",
+    "cluster": "",
+    "maxage": "",
+    "usermenu": "show",
+    "layers": "show",
+    "panit": "true",
+    "panlock": "false",
+    "zoomlock": "false",
+    "hiderightclick": "false",
+    "coords": "none",
+    "showgrid": "false",
+    "allowFileDrop": "false",
+    "path": "/worldmap",
+    "overlist": "DR,CO,RA,DN,HM",
+    "maplist": "OSMG,OSMC,OSMH,EsriC,EsriS,EsriT,EsriDG,UKOS",
+    "mapname": "",
+    "mapurl": "",
+    "mapopt": "",
+    "mapwms": false,
+    "x": 620,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "inj_zone",
+    "type": "inject",
+    "z": "tab_veh",
+    "name": "Draw safe zone",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 20,
+    "wires": [
+      [
+        "fn_zone"
+      ]
+    ]
+  },
+  {
+    "id": "fn_zone",
+    "type": "function",
+    "z": "tab_veh",
+    "name": "Safe zone circle",
+    "func": "msg.payload = {\n    name: \"SafeZone\",\n    lat: 12.9716, lon: 77.5946,\n    radius: 200,\n    color: \"#008000\", fillOpacity: 0.1,\n    layer: \"Zones\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 20,
+    "wires": [
+      [
+        "wm1"
+      ]
+    ]
+  },
+  {
+    "id": "fn_speed",
+    "type": "function",
+    "z": "tab_veh",
+    "name": "Extract speed",
+    "func": "msg.payload = msg.payload.speed;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 120,
+    "wires": [
+      [
+        "gauge1"
+      ]
+    ]
+  },
+  {
+    "id": "gauge1",
+    "type": "ui_gauge",
+    "z": "tab_veh",
+    "name": "",
+    "group": "ui_grp1",
+    "order": 1,
+    "width": "6",
+    "height": "4",
+    "gtype": "gage",
+    "title": "Speed",
+    "label": "km/h",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 120,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 620,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "fn_geo",
+    "type": "function",
+    "z": "tab_veh",
+    "name": "Geofence check (200 m)",
+    "func": "const base = {lat: 12.9716, lon: 77.5946};\nconst radius = 200;                       // metres\nconst R = 6371000, rad = Math.PI / 180;\nconst p = msg.payload;\nconst dLat = (p.lat - base.lat) * rad;\nconst dLon = (p.lon - base.lon) * rad;\nconst a = Math.sin(dLat/2)**2 +\n          Math.cos(base.lat*rad) * Math.cos(p.lat*rad) * Math.sin(dLon/2)**2;\nconst d = 2 * R * Math.asin(Math.sqrt(a));\n\nconst wasOutside = context.get(\"outside\") || false;\nconst nowOutside = d > radius;\ncontext.set(\"outside\", nowOutside);\n\n// alert only when the state changes (no spam every second)\nif (nowOutside && !wasOutside) {\n    return {payload: \"Vehicle moved outside the safe zone (\" + Math.round(d) + \" m from base)\"};\n}\nif (!nowOutside && wasOutside) {\n    return {payload: \"Vehicle is back inside the safe zone\"};\n}\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 180,
+    "wires": [
+      [
+        "toast1"
+      ]
+    ]
+  },
+  {
+    "id": "mq_stat",
+    "type": "mqtt in",
+    "z": "tab_veh",
+    "name": "Status",
+    "topic": "veh/node1/status",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 260,
+    "wires": [
+      [
+        "txt1",
+        "fn_status"
+      ]
+    ]
+  },
+  {
+    "id": "txt1",
+    "type": "ui_text",
+    "z": "tab_veh",
+    "group": "ui_grp1",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "name": "",
+    "label": "Engine status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 620,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "fn_status",
+    "type": "function",
+    "z": "tab_veh",
+    "name": "Alert on theft/refusal",
+    "func": "const s = String(msg.payload);\nif (s.includes(\"ALERT\") || s.includes(\"refused\")) {\n    return {payload: s};\n}\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 300,
+    "wires": [
+      [
+        "toast1"
+      ]
+    ]
+  },
+  {
+    "id": "toast1",
+    "type": "ui_toast",
+    "z": "tab_veh",
+    "position": "top right",
+    "displayTime": "6",
+    "highlight": "red",
+    "sendall": true,
+    "outputs": 0,
+    "ok": "OK",
+    "cancel": "",
+    "raw": false,
+    "className": "",
+    "topic": "",
+    "name": "Alerts",
+    "x": 640,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "btn_lock",
+    "type": "ui_button",
+    "z": "tab_veh",
+    "name": "",
+    "group": "ui_grp1",
+    "order": 3,
+    "width": "3",
+    "height": "1",
+    "passthru": false,
+    "label": "LOCK ENGINE",
+    "tooltip": "",
+    "color": "white",
+    "bgcolor": "#c0392b",
+    "className": "",
+    "icon": "",
+    "payload": "LOCK",
+    "payloadType": "str",
+    "topic": "",
+    "topicType": "str",
+    "x": 130,
+    "y": 380,
+    "wires": [
+      [
+        "mq_out"
+      ]
+    ]
+  },
+  {
+    "id": "btn_unlock",
+    "type": "ui_button",
+    "z": "tab_veh",
+    "name": "",
+    "group": "ui_grp1",
+    "order": 4,
+    "width": "3",
+    "height": "1",
+    "passthru": false,
+    "label": "UNLOCK ENGINE",
+    "tooltip": "",
+    "color": "white",
+    "bgcolor": "#27ae60",
+    "className": "",
+    "icon": "",
+    "payload": "UNLOCK",
+    "payloadType": "str",
+    "topic": "",
+    "topicType": "str",
+    "x": 140,
+    "y": 430,
+    "wires": [
+      [
+        "mq_out"
+      ]
+    ]
+  },
+  {
+    "id": "mq_out",
+    "type": "mqtt out",
+    "z": "tab_veh",
+    "name": "Control",
+    "topic": "veh/node1/control",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker1",
+    "x": 420,
+    "y": 400,
+    "wires": []
+  }
+]
