@@ -173,9 +173,9 @@ Add your images to the `screenshots/` folder and link them here:
 
 **Yaswitha Kamakshi**
 
-- 🐙 GitHub: [@your-github-username](https://github.com/your-github-username)
-- 💼 LinkedIn: [your-linkedin-profile](https://www.linkedin.com/in/your-linkedin-profile)
-- 📧 Email: your-email@example.com
+- 🐙 GitHub: [@yaswitha-kamakshi](https://github.com/yaswitha-kamakshi/iot-vehicle-tracking-theft-prevention)
+- 💼 LinkedIn: [Yaswitha Kamakshi](https://www.linkedin.com/in/yaswitha-kamakshi-292b5242b)
+- 📧 Email: yaswithakamakshi.5pq@gmail.com
 
 ---
 
