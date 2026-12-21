@@ -141,6 +141,10 @@ The vehicle starts locked and is moved after 15 seconds, which triggers the thef
 
 ## 📸 Screenshots
 
+### 🔴 Node-RED flows
+![Vehicle Tracker flow](images/flow_vehicle_tracker.png)
+![Trip History flow](images/flow_trip_history.png)
+
 ### 🗺️ Live map and route
 ![Start position](images/start_map.png)
 ![Map with route](images/map.png)
