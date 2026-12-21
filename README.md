@@ -141,14 +141,18 @@ The vehicle starts locked and is moved after 15 seconds, which triggers the thef
 
 ## 📸 Screenshots
 
-Add your images to the `screenshots/` folder and link them here:
+### 🗺️ Live map and route
+![Start position](images/start_map.png)
+![Map with route](images/map.png)
 
-```
-![Dashboard](screenshots/dashboard.png)
-![Map](screenshots/map.png)
-![Telegram alert](screenshots/telegram.png)
-![Trip history](screenshots/trip_history.png)
-```
+### 📟 Dashboard
+![Dashboard](images/dashboard.png)
+
+### 📲 Telegram alert
+![Telegram alert](images/telegram_alert.png)
+
+### 📊 Trip history
+![Trip history](images/trip_history.png)
 
 ---
 
